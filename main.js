@@ -45,11 +45,15 @@
   );
   onScroll();
 
-  // Reveal on enter (hero marks in immediately)
+  // Reveal on enter
   const revealEls = document.querySelectorAll(".reveal");
-  document.querySelectorAll(".hero .reveal").forEach((el) => el.classList.add("is-in"));
   if (reduceMotion) {
     revealEls.forEach((el) => el.classList.add("is-in"));
+    document.querySelectorAll(".hero-in").forEach((el) => {
+      el.style.animation = "none";
+      el.style.opacity = "1";
+      el.style.transform = "none";
+    });
   } else if ("IntersectionObserver" in window) {
     const io = new IntersectionObserver(
       (entries) => {
@@ -62,9 +66,7 @@
       },
       { threshold: 0.12, rootMargin: "0px 0px -4% 0px" },
     );
-    revealEls.forEach((el) => {
-      if (!el.classList.contains("is-in")) io.observe(el);
-    });
+    revealEls.forEach((el) => io.observe(el));
   } else {
     revealEls.forEach((el) => el.classList.add("is-in"));
   }
