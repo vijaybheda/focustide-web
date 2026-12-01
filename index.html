@@ -19,146 +19,270 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,600;8..144,700&family=Roboto:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=Outfit:wght@300;400;500;600&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <div class="tide" aria-hidden="true">
-      <div class="tide__water"></div>
-      <div class="tide__wave"></div>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="scroll-tide" aria-hidden="true">
+      <div class="scroll-tide__fill"></div>
+      <svg class="scroll-tide__wave" viewBox="0 0 1440 120" preserveAspectRatio="none">
+        <path
+          class="wave-path"
+          d="M0,60 C240,100 480,20 720,60 C960,100 1200,20 1440,60 L1440,120 L0,120 Z"
+        ></path>
+      </svg>
     </div>
 
-    <header class="top">
-      <a class="brand" href="#top">
-        <img src="assets/app-icon.svg" width="36" height="36" alt="" />
-        <span>FocusTide</span>
+    <header class="nav" data-nav>
+      <a class="nav__brand" href="#top">
+        <img src="assets/app-icon.svg" width="32" height="32" alt="" />
+        FocusTide
       </a>
-      <a class="top__store" href="https://indusapp.store/ciult3zh">Get the app</a>
+      <div class="nav__links">
+        <a href="#cycle">How it works</a>
+        <a href="#why">Why it feels different</a>
+        <a class="nav__cta" href="https://indusapp.store/ciult3zh">Get the app</a>
+      </div>
     </header>
 
     <main id="top">
+      <!-- HERO: one composition -->
       <section class="hero">
-        <div class="hero__copy">
-          <p class="eyebrow">Pomodoro timer</p>
-          <h1>FocusTide</h1>
-          <p class="lede">
-            A calm focus timer that fills like a tide. Each stage has its own
-            color, so you always know where you are.
-          </p>
-          <div class="cta">
-            <a
-              class="badge"
-              href="https://indusapp.store/ciult3zh"
-              aria-label="Get it on PhonePe Appstore"
-            >
+        <div class="hero__atmosphere" aria-hidden="true">
+          <div class="blob blob--focus"></div>
+          <div class="blob blob--long"></div>
+          <div class="hero-water">
+            <div class="hero-water__body"></div>
+            <div class="hero-water__shine"></div>
+          </div>
+        </div>
+
+        <div class="hero__inner">
+          <div class="hero__copy reveal">
+            <p class="kicker">
+              <span class="kicker__pulse"></span>
+              Local-first Pomodoro
+            </p>
+            <h1>
+              <span class="hero__brand">FocusTide</span>
+            </h1>
+            <p class="hero__lede">
+              The screen fills like a tide. Each stage shifts color. You always
+              know whether you’re in focus — or on a break.
+            </p>
+            <div class="hero__actions">
+              <a
+                class="store-badge"
+                href="https://indusapp.store/ciult3zh"
+                aria-label="Get it on PhonePe Appstore"
+              >
+                <img
+                  alt="Get it on PhonePe Appstore"
+                  src="https://docstore.indusappstore.com/public/external/developerdashboard-static/default_english.png"
+                  width="215"
+                  height="64"
+                />
+              </a>
+              <a class="ghost-link" href="#cycle">
+                See the cycle
+                <span aria-hidden="true">↓</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="hero__device reveal" data-delay="120">
+            <div class="device device--hero" data-parallax="0.12">
+              <div class="device__bezel">
+                <img
+                  src="assets/focus.png"
+                  alt="FocusTide focus session with rising water fill"
+                  width="390"
+                  height="844"
+                />
+              </div>
+              <div class="device__glow"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="marquee" aria-hidden="true">
+          <div class="marquee__track">
+            <span>Focus</span><span>·</span><span>Short break</span><span>·</span
+            ><span>Long break</span><span>·</span><span>Focus</span><span>·</span
+            ><span>Short break</span><span>·</span><span>Long break</span><span>·</span
+            ><span>Focus</span><span>·</span><span>Short break</span><span>·</span
+            ><span>Long break</span><span>·</span><span>Focus</span><span>·</span
+            ><span>Short break</span><span>·</span><span>Long break</span><span>·</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- STICKY CYCLE -->
+      <section class="cycle" id="cycle">
+        <div class="cycle__sticky">
+          <div class="cycle__copy">
+            <p class="section-label">The cycle</p>
+            <h2 class="cycle__title" data-cycle-title>Focus</h2>
+            <p class="cycle__body" data-cycle-body>
+              Deep work in timed sessions. The water rises with every second —
+              progress you feel, not a thin ring.
+            </p>
+            <ol class="cycle__steps" data-cycle-steps>
+              <li class="is-active" data-stage="0">
+                <span class="swatch swatch--focus"></span>
+                Focus
+              </li>
+              <li data-stage="1">
+                <span class="swatch swatch--short"></span>
+                Short break
+              </li>
+              <li data-stage="2">
+                <span class="swatch swatch--long"></span>
+                Long break
+              </li>
+            </ol>
+          </div>
+
+          <div class="cycle__phone">
+            <div class="device device--sticky">
+              <div class="device__bezel">
+                <img
+                  class="stage-shot is-active"
+                  data-stage-img="0"
+                  src="assets/focus.png"
+                  alt=""
+                  width="390"
+                  height="844"
+                />
+                <img
+                  class="stage-shot"
+                  data-stage-img="1"
+                  src="assets/short-break.png"
+                  alt=""
+                  width="390"
+                  height="844"
+                />
+                <img
+                  class="stage-shot"
+                  data-stage-img="2"
+                  src="assets/long-break.png"
+                  alt=""
+                  width="390"
+                  height="844"
+                />
+              </div>
+              <div class="device__glow" data-cycle-glow></div>
+            </div>
+            <p class="cycle__hint">Scroll to move through the stages</p>
+          </div>
+        </div>
+
+        <!-- scroll runway that drives the sticky morph -->
+        <div class="cycle__runway" aria-hidden="true">
+          <div data-stage-trigger="0"></div>
+          <div data-stage-trigger="1"></div>
+          <div data-stage-trigger="2"></div>
+        </div>
+      </section>
+
+      <!-- WHY -->
+      <section class="why" id="why">
+        <div class="why__intro reveal">
+          <p class="section-label">Why it feels different</p>
+          <h2>Less chrome. More signal that time is moving.</h2>
+        </div>
+
+        <div class="why__grid">
+          <article class="why-card reveal" data-delay="0">
+            <div class="why-card__index">01</div>
+            <h3>Water-level progress</h3>
+            <p>
+              The whole screen fills as the session runs. You glance once and
+              know how much is left.
+            </p>
+          </article>
+          <article class="why-card reveal" data-delay="80">
+            <div class="why-card__index">02</div>
+            <h3>Stage color shifts</h3>
+            <p>
+              Focus is red. Short break is green. Long break is blue. The room
+              of the UI changes with the work.
+            </p>
+          </article>
+          <article class="why-card reveal" data-delay="160">
+            <div class="why-card__index">03</div>
+            <h3>90-day focus history</h3>
+            <p>
+              Month bands show your rhythm at a glance. Share a session
+              snapshot when you want proof of the work.
+            </p>
+          </article>
+          <article class="why-card reveal" data-delay="240">
+            <div class="why-card__index">04</div>
+            <h3>Stays on your phone</h3>
+            <p>
+              No account. No ads. Settings and stats stay local — the timer
+              works offline once installed.
+            </p>
+          </article>
+        </div>
+
+        <div class="why__shot reveal">
+          <div class="device device--wide" data-parallax="0.08">
+            <div class="device__bezel">
               <img
-                alt="Get it on PhonePe Appstore"
-                src="https://docstore.indusappstore.com/public/external/developerdashboard-static/default_english.png"
-                width="215"
-                height="64"
+                src="assets/statistics.png"
+                alt="FocusTide 90-day focus statistics"
+                width="390"
+                height="844"
               />
-            </a>
-            <p class="cta__note">No account. No ads. Stays on your phone.</p>
+            </div>
+          </div>
+          <div class="why__shot-copy">
+            <h3>See the month, not just the day</h3>
+            <p>
+              A quiet ledger of focus time — enough to stay honest, never enough
+              to become another dashboard.
+            </p>
           </div>
         </div>
+      </section>
 
-        <div class="hero__visual">
-          <div class="phone float">
+      <!-- CLOSE -->
+      <section class="close" id="get">
+        <div class="close__panel reveal">
+          <div class="close__tide" aria-hidden="true"></div>
+          <p class="section-label">PhonePe Appstore</p>
+          <h2>Start the next session — and finish it.</h2>
+          <p class="close__lede">
+            FocusTide is available on the PhonePe Appstore. Free to download.
+            Private by default.
+          </p>
+          <a
+            class="store-badge store-badge--lg"
+            href="https://indusapp.store/ciult3zh"
+            aria-label="Get it on PhonePe Appstore"
+          >
             <img
-              src="assets/focus.png"
-              alt="FocusTide focus stage with water fill rising"
-              width="390"
-              height="844"
+              alt="Get it on PhonePe Appstore"
+              src="https://docstore.indusappstore.com/public/external/developerdashboard-static/default_english.png"
+              width="215"
+              height="64"
             />
-          </div>
+          </a>
         </div>
-      </section>
-
-      <section class="stages" aria-labelledby="stages-title">
-        <div class="section-head">
-          <h2 id="stages-title">Three stages. Three colors.</h2>
-          <p>Focus, short break, long break — each one looks different on purpose.</p>
-        </div>
-        <div class="stage-grid">
-          <figure class="stage stage--focus">
-            <img src="assets/focus.png" alt="Focus stage in red" />
-            <figcaption>
-              <span class="dot"></span>
-              Focus
-            </figcaption>
-          </figure>
-          <figure class="stage stage--short">
-            <img src="assets/short-break.png" alt="Short break stage in green" />
-            <figcaption>
-              <span class="dot"></span>
-              Short break
-            </figcaption>
-          </figure>
-          <figure class="stage stage--long">
-            <img src="assets/long-break.png" alt="Long break stage in blue" />
-            <figcaption>
-              <span class="dot"></span>
-              Long break
-            </figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <section class="diff" aria-labelledby="diff-title">
-        <div class="section-head">
-          <h2 id="diff-title">Built to keep the rhythm obvious</h2>
-          <p>Less chrome. More signal that the session is moving.</p>
-        </div>
-        <ul class="diff-list">
-          <li>
-            <strong>Water-level progress</strong>
-            <span>The screen fills as time passes — progress you feel, not a thin ring.</span>
-          </li>
-          <li>
-            <strong>Stage color shifts</strong>
-            <span>Red for focus, green for a short break, blue for a long break.</span>
-          </li>
-          <li>
-            <strong>90-day focus history</strong>
-            <span>See your month bands at a glance and share a session snapshot.</span>
-          </li>
-          <li>
-            <strong>Local-first privacy</strong>
-            <span>Settings and stats stay on your device. No account required.</span>
-          </li>
-        </ul>
-        <div class="diff__shot">
-          <img
-            src="assets/statistics.png"
-            alt="FocusTide statistics with 90-day focus grid"
-            width="390"
-            height="844"
-          />
-        </div>
-      </section>
-
-      <section class="close" aria-labelledby="close-title">
-        <h2 id="close-title">Start the next session — and finish it</h2>
-        <p>FocusTide is on the PhonePe Appstore.</p>
-        <a
-          class="badge"
-          href="https://indusapp.store/ciult3zh"
-          aria-label="Get it on PhonePe Appstore"
-        >
-          <img
-            alt="Get it on PhonePe Appstore"
-            src="https://docstore.indusappstore.com/public/external/developerdashboard-static/default_english.png"
-            width="215"
-            height="64"
-          />
-        </a>
       </section>
     </main>
 
     <footer class="foot">
-      <p>© <span id="year"></span> Vijay Bheda · FocusTide</p>
+      <div class="foot__brand">
+        <img src="assets/app-icon.svg" width="28" height="28" alt="" />
+        <span>FocusTide</span>
+      </div>
+      <p>© <span data-year></span> Vijay Bheda</p>
       <nav>
         <a href="https://vijaybheda.github.io/focustide-legal/privacy-policy/"
           >Privacy</a
@@ -168,8 +292,6 @@
       </nav>
     </footer>
 
-    <script>
-      document.getElementById("year").textContent = String(new Date().getFullYear());
-    </script>
+    <script src="main.js" defer></script>
   </body>
 </html>
