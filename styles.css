@@ -328,10 +328,19 @@ a {
   font-size: clamp(3.6rem, 11vw, 7.2rem);
   line-height: 0.92;
   letter-spacing: -0.055em;
-  background: linear-gradient(180deg, #fff 35%, color-mix(in srgb, var(--stage) 70%, #fff));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: #fff;
+  text-shadow: 0 0 60px rgba(255, 76, 76, 0.35);
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .hero__brand {
+    background: linear-gradient(180deg, #ffffff 28%, #ff8f8f 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: none;
+    filter: drop-shadow(0 0 28px rgba(255, 76, 76, 0.35));
+  }
 }
 
 .hero__lede {
@@ -795,6 +804,27 @@ a {
 .reveal.is-in {
   opacity: 1;
   transform: translateY(0);
+}
+
+/* Hero should never wait on intersection — paint on load */
+.hero .reveal {
+  animation: rise-in 0.9s var(--ease) both;
+  animation-delay: calc(var(--delay, 0) * 1ms);
+}
+
+.hero .reveal.is-in {
+  animation: none;
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @media (max-width: 900px) {

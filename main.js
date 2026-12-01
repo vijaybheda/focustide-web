@@ -45,8 +45,9 @@
   );
   onScroll();
 
-  // Reveal on enter
+  // Reveal on enter (hero marks in immediately)
   const revealEls = document.querySelectorAll(".reveal");
+  document.querySelectorAll(".hero .reveal").forEach((el) => el.classList.add("is-in"));
   if (reduceMotion) {
     revealEls.forEach((el) => el.classList.add("is-in"));
   } else if ("IntersectionObserver" in window) {
@@ -59,9 +60,11 @@
           }
         });
       },
-      { threshold: 0.18, rootMargin: "0px 0px -8% 0px" },
+      { threshold: 0.12, rootMargin: "0px 0px -4% 0px" },
     );
-    revealEls.forEach((el) => io.observe(el));
+    revealEls.forEach((el) => {
+      if (!el.classList.contains("is-in")) io.observe(el);
+    });
   } else {
     revealEls.forEach((el) => el.classList.add("is-in"));
   }
