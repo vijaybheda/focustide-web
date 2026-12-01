@@ -278,8 +278,8 @@ a {
   max-width: var(--max);
   margin: 0 auto;
   display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
-  gap: clamp(2rem, 6vw, 4.5rem);
+  grid-template-columns: minmax(0, 1.05fr) minmax(240px, 0.85fr);
+  gap: clamp(1.5rem, 5vw, 4rem);
   align-items: center;
   min-height: calc(100svh - 11rem);
 }
@@ -383,7 +383,8 @@ a {
 
 .device {
   position: relative;
-  width: min(300px, 70vw);
+  width: min(280px, 100%);
+  margin-inline: auto;
 }
 
 .device--hero {
@@ -811,19 +812,11 @@ a {
   }
 }
 
-@media (max-width: 900px) {
-  .nav__links a:not(.nav__cta) {
-    display: none;
-  }
-
-  .hero {
-    padding-top: 6rem;
-  }
-
+@media (max-width: 1080px) {
   .hero__inner {
     grid-template-columns: 1fr;
     min-height: auto;
-    text-align: left;
+    gap: 2rem;
   }
 
   .hero__device {
@@ -831,7 +824,7 @@ a {
   }
 
   .device--hero {
-    width: min(230px, 56vw);
+    width: min(220px, 52vw);
   }
 
   .cycle__sticky {
@@ -850,8 +843,21 @@ a {
   }
 
   .device--sticky .device__bezel {
-    min-height: 0;
     aspect-ratio: 9 / 17;
+  }
+
+  .why__shot {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .nav__links a:not(.nav__cta) {
+    display: none;
+  }
+
+  .hero {
+    padding-top: 6rem;
   }
 
   .cycle__runway {
@@ -862,14 +868,8 @@ a {
     grid-template-columns: 1fr;
   }
 
-  .why__shot {
-    grid-template-columns: 1fr;
-    text-align: left;
-  }
-
   .device--wide {
     width: min(240px, 58vw);
-    margin: 0 auto;
   }
 }
 
