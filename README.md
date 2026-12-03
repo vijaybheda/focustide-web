@@ -1,23 +1,24 @@
 # FocusTide marketing site
 
-Static landing page for **FocusTide**.
-
 ## Live now
 
 - https://vijaybheda.is-a.dev/focustide-web/
 
-## Custom domain (waiting on DNS PR)
+## Custom domains (waiting on DNS PRs)
 
-- Target: https://focustide.is-an.app/
-- DNS PR: https://github.com/YanDao0313/is-an.app/pull/4
-- Record: `CNAME` → `vijaybheda.github.io.`
+| Domain | PR |
+|---|---|
+| https://focustide.is-a.dev/ | https://github.com/is-a-dev/register/pull/64024 |
+| https://focustide.is-a.bot/ | https://github.com/free-domains/is-a.bot/pull/968 |
 
-Do **not** add a `CNAME` file / Pages custom domain until that PR is merged and `focustide.is-an.app` resolves. Adding it early redirects the working preview URL away from a dead hostname.
+Both CNAME → `vijaybheda.github.io`.
 
-## After the PR merges
+## After a PR merges
 
-1. Confirm DNS: `dig focustide.is-an.app CNAME` → `vijaybheda.github.io.`
-2. Add root `CNAME` file with contents: `focustide.is-an.app`
-3. Pages → Custom domain → `focustide.is-an.app` → enforce HTTPS when the cert is ready
+1. Confirm DNS: `dig <host> CNAME` → `vijaybheda.github.io.`
+2. Add a root `CNAME` file with the **primary** host (`focustide.is-a.dev`)
+3. Pages → Custom domain → that host → enforce HTTPS when ready
+
+GitHub Pages supports one custom domain per site. Use `focustide.is-a.dev` as primary; if `.bot` also merges, we can add a small redirect for the second host.
 
 PhonePe: https://indusapp.store/ciult3zh
